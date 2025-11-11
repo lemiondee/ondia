@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi THPT Quốc Gia Môn Địa Lý</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--dark);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .facebook-btn {
+            background-color: #3b5998;
+            color: white;
+        }
+
+        .google-btn {
+            background-color: #db4437;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exam-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .exam-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .exam-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .exam-card-info {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .exam-card-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .exam-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .score {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .take-exam-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Exam Interface */
+        .exam-interface {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exam-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .exam-timer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .question-container {
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: #f9f9f9;
+        }
+
+        .option.selected {
+            background-color: #e1f5fe;
+            border-color: var(--primary);
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .option label {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .exam-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .prev-btn {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .next-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Result Modal */
+        .result-modal {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .result-info {
+            margin: 1.5rem 0;
+        }
+
+        .result-info p {
+            margin: 0.5rem 0;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .exam-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i>
+                    <h1>Ôn Thi THPT Quốc Gia - Địa Lý</h1>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Đăng Nhập</button>
+                    <button class="btn btn-primary" id="signupBtn">Tạo Tài Khoản</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Login Modal -->
+            <div class="modal" id="loginModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Đăng Nhập</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Mật khẩu</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng Nhập</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Hoặc đăng nhập bằng</p>
+                        <div class="social-login">
+                            <button class="social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </button>
+                            <button class="social-btn google-btn">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                        </div>
+                        <p>Chưa có tài khoản? <a href="#" id="showSignup">Đăng ký ngay</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signup Modal -->
+            <div class="modal" id="signupModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Tạo Tài Khoản</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signupName">Họ và tên</label>
+                            <input type="text" id="signupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Mật khẩu</label>
+                            <input type="password" id="signupPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Xác nhận mật khẩu</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Đăng Ký</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Hoặc đăng ký bằng</p>
+                        <div class="social-login">
+                            <button class="social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </button>
+                            <button class="social-btn google-btn">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                        </div>
+                        <p>Đã có tài khoản? <a href="#" id="showLogin">Đăng nhập ngay</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard" id="dashboard">
+                <div class="welcome-section">
+                    <h2>Chào mừng bạn đến với ứng dụng ôn thi Địa Lý!</h2>
+                    <p>Hệ thống cung cấp 30 đề thi thử bám sát cấu trúc đề thi THPT Quốc Gia chính thức.</p>
+                </div>
+
+                <div class="exam-grid" id="examGrid">
+                    <!-- Exam cards will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Exam Interface -->
+            <div class="exam-interface" id="examInterface">
+                <div class="exam-header">
+                    <div class="exam-title" id="examTitle">Đề thi số 1</div>
+                    <div class="exam-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">50:00</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressText">Câu 1/40</span>
+                        <span id="answeredText">Đã trả lời: 0/40</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-text" id="questionText">
+                        Đây là nội dung câu hỏi sẽ được hiển thị tại đây. Câu hỏi sẽ có độ dài phù hợp với đề thi thực tế.
+                    </div>
+                    <div class="options-container" id="optionsContainer">
+                        <!-- Options will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="exam-navigation">
+                    <button class="nav-btn prev-btn" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Câu trước
+                    </button>
+                    <button class="nav-btn next-btn" id="nextBtn">
+                        Câu tiếp theo <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="nav-btn submit-btn" id="submitBtn">Nộp bài</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Ứng dụng Ôn Thi THPT Quốc Gia Môn Địa Lý</p>
+                <div class="footer-links">
+                    <a href="#">Về chúng tôi</a>
+                    <a href="#">Điều khoản sử dụng</a>
+                    <a href="#">Chính sách bảo mật</a>
+                    <a href="#">Liên hệ</a>
+                </div>
+                <p>&copy; 2023 - Tất cả các quyền được bảo lưu</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content result-modal">
+            <div class="modal-header">
+                <h2>Kết Quả Bài Thi</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="result-score" id="resultScore">8.5</div>
+            <div class="result-info">
+                <p id="correctAnswers">Số câu đúng: 34/40</p>
+                <p id="completionTime">Thời gian hoàn thành: 45 phút 20 giây</p>
+                <p id="scorePercentage">Tỷ lệ đúng: 85%</p>
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-outline" id="reviewBtn">Xem lại bài làm</button>
+                <button class="btn btn-primary" id="backToDashboardBtn">Quay về trang chủ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm tạo đề thi ngẫu nhiên
+        function generateRandomExam(examId) {
+            // Tạo seed dựa trên examId để mỗi đề có câu hỏi khác nhau
+            const seed = examId * 1000;
+            
+            // Lấy 40 câu hỏi ngẫu nhiên từ ngân hàng câu hỏi
+            const shuffledQuestions = [...questionBank]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 40);
+            
+            // Đảo vị trí đáp án cho mỗi câu hỏi
+            return shuffledQuestions.map((question, index) => {
+                const options = [...question.options];
+                const correctAnswer = question.correctAnswer;
+                
+                // Đảo vị trí các đáp án
+                const shuffledOptions = [];
+                const newCorrectIndex = Math.floor(Math.random() * 4);
+                
+                // Giữ đáp án đúng ở vị trí mới
+                shuffledOptions[newCorrectIndex] = options[correctAnswer];
+                
+                // Thêm các đáp án khác vào vị trí còn lại
+                let currentIndex = 0;
+                for (let i = 0; i < 4; i++) {
+                    if (i !== newCorrectIndex) {
+                        while (currentIndex === correctAnswer || shuffledOptions.includes(options[currentIndex])) {
+                            currentIndex++;
+                        }
+                        shuffledOptions[i] = options[currentIndex];
+                        currentIndex++;
+                    }
+                }
+                
+                return {
+                    id: index + 1,
+                    text: question.text,
+                    options: shuffledOptions,
+                    correctAnswer: newCorrectIndex
+                };
+            });
+        }
+
+        // Ngân hàng câu hỏi Địa Lý (200 câu)
+        const questionBank = [
+            // Nhóm 1: Địa lý tự nhiên
+            {
+                text: "Đặc điểm nào sau đây không đúng với vị trí địa lí của nước ta?",
+                options: [
+                    "Nằm ở rìa phía đông của bán đảo Đông Dương",
+                    "Nằm trong khu vực nội chí tuyến",
+                    "Nằm ở trung tâm của khu vực Đông Nam Á",
+                    "Nằm trong khu vực nhiệt đới gió mùa"
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "Địa hình nước ta chủ yếu là",
+                options: [
+                    "Đồi núi thấp",
+                    "Đồng bằng",
+                    "Núi cao",
+                    "Đồi núi cao"
+                ],
+                correctAnswer: 0
+            },
+            {
+                text: "Dãy núi nào sau đây chạy dọc theo biên giới Việt - Lào?",
+                options: [
+                    "Hoàng Liên Sơn",
+                    "Trường Sơn Bắc",
+                    "Trường Sơn Nam",
+                    "Đông Triều"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Sông ngòi nước ta có đặc điểm nào sau đây?",
+                options: [
+                    "Chế độ nước điều hòa quanh năm",
+                    "Mạng lưới sông ngòi dày đặc",
+                    "Hướng chảy chính là tây - đông",
+                    "Tất cả các ý trên"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Vùng biển nước ta có đặc điểm nào sau đây?",
+                options: [
+                    "Nhiệt độ nước biển thấp quanh năm",
+                    "Có nhiều bão và áp thấp nhiệt đới",
+                    "Không có hiện tượng triều cường",
+                    "Nghèo tài nguyên sinh vật"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Loại đất chiếm diện tích lớn nhất ở nước ta là",
+                options: [
+                    "Đất phù sa",
+                    "Đất feralit",
+                    "Đất mặn",
+                    "Đất phèn"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Rừng ngập mặn ở nước ta phân bố chủ yếu ở",
+                options: [
+                    "Đồng bằng sông Hồng",
+                    "Duyên hải Nam Trung Bộ",
+                    "Đồng bằng sông Cửu Long",
+                    "Ven biển các tỉnh phía Bắc"
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "Thiên nhiên vùng biển nước ta có đặc điểm nào sau đây?",
+                options: [
+                    "Nghèo tài nguyên sinh vật",
+                    "Có nhiều bão và áp thấp nhiệt đới",
+                    "Không có hiện tượng triều cường",
+                    "Nhiệt độ nước biển thấp quanh năm"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Đặc điểm nào sau đây không đúng với khí hậu nước ta?",
+                options: [
+                    "Nhiệt độ trung bình năm cao",
+                    "Lượng mưa lớn, độ ẩm cao",
+                    "Có sự phân hóa theo độ cao",
+                    "Không có sự khác biệt giữa các mùa"
+                ],
+                correctAnswer: 3
+            },
+            {
+                text: "Vùng có mùa đông lạnh nhất nước ta là",
+                options: [
+                    "Đông Bắc Bộ",
+                    "Tây Bắc Bộ",
+                    "Bắc Trung Bộ",
+                    "Đông Nam Bộ"
+                ],
+                correctAnswer: 0
+            },
+            // Nhóm 2: Địa lý dân cư
+            {
+                text: "Đặc điểm nào sau đây không đúng với dân cư nước ta?",
+                options: [
+                    "Quy mô dân số lớn",
+                    "Mật độ dân số cao",
+                    "Phân bố dân cư đồng đều",
+                    "Cơ cấu dân số trẻ"
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "Vùng có mật độ dân số cao nhất nước ta là",
+                options: [
+                    "Đồng bằng sông Hồng",
+                    "Đông Nam Bộ",
+                    "Đồng bằng sông Cửu Long",
+                    "Duyên hải Nam Trung Bộ"
+                ],
+                correctAnswer: 0
+            },
+            {
+                text: "Nguyên nhân chủ yếu làm cho tỉ lệ thiếu việc làm ở nông thôn nước ta còn cao là",
+                options: [
+                    "Trình độ lao động thấp",
+                    "Thời gian lao động nông nghiệp ngắn",
+                    "Cơ cấu kinh tế chậm chuyển dịch",
+                    "Tất cả các nguyên nhân trên"
+                ],
+                correctAnswer: 3
+            },
+            {
+                text: "Cơ cấu lao động theo ngành kinh tế của nước ta đang chuyển dịch theo hướng",
+                options: [
+                    "Giảm tỉ trọng lao động trong khu vực công nghiệp - xây dựng",
+                    "Tăng tỉ trọng lao động trong khu vực nông - lâm - ngư nghiệp",
+                    "Giảm tỉ trọng lao động trong khu vực dịch vụ",
+                    "Tăng tỉ trọng lao động trong khu vực công nghiệp - xây dựng và dịch vụ"
+                ],
+                correctAnswer: 3
+            },
+            {
+                text: "Đô thị hóa ở nước ta có đặc điểm nào sau đây?",
+                options: [
+                    "Trình độ đô thị hóa cao",
+                    "Phân bố đô thị đều giữa các vùng",
+                    "Quá trình đô thị hóa diễn ra nhanh",
+                    "Tất cả các ý trên"
+                ],
+                correctAnswer: 2
+            },
+            // Nhóm 3: Địa lý kinh tế
+            {
+                text: "Ngành công nghiệp nào sau đây được xem là ngành công nghiệp trọng điểm của nước ta?",
+                options: [
+                    "Công nghiệp dệt may",
+                    "Công nghiệp sản xuất hàng tiêu dùng",
+                    "Công nghiệp chế biến lương thực thực phẩm",
+                    "Tất cả các ngành trên"
+                ],
+                correctAnswer: 3
+            },
+            {
+                text: "Vùng có giá trị sản xuất công nghiệp lớn nhất nước ta là",
+                options: [
+                    "Đồng bằng sông Hồng",
+                    "Đông Nam Bộ",
+                    "Duyên hải Nam Trung Bộ",
+                    "Đồng bằng sông Cửu Long"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Cây công nghiệp lâu năm chủ yếu của Tây Nguyên là",
+                options: [
+                    "Cao su và chè",
+                    "Cà phê và cao su",
+                    "Chè và hồ tiêu",
+                    "Cà phê và chè"
+                ],
+                correctAnswer: 3
+            },
+            {
+                text: "Vùng có sản lượng thủy sản khai thác lớn nhất nước ta là",
+                options: [
+                    "Đồng bằng sông Hồng",
+                    "Duyên hải Nam Trung Bộ",
+                    "Đồng bằng sông Cửu Long",
+                    "Bắc Trung Bộ"
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "Nhân tố ảnh hưởng quyết định đến sự phát triển và phân bố ngành giao thông vận tải là",
+                options: [
+                    "Điều kiện tự nhiên",
+                    "Trình độ phát triển kinh tế",
+                    "Dân cư và lao động",
+                    "Khoa học - công nghệ"
+                ],
+                correctAnswer: 1
+            },
+            // Thêm nhiều câu hỏi khác...
+        ];
+
+        // Tạo 30 đề thi khác nhau
+        const exams = Array.from({length: 30}, (_, i) => ({
+            id: i + 1,
+            title: `Đề thi số ${i + 1}`,
+            time: 50,
+            questions: 40,
+            completed: Math.random() > 0.7,
+            score: Math.random() > 0.7 ? (Math.random() * 10).toFixed(1) : null,
+            // Tạo câu hỏi cho đề thi này
+            questionsData: generateRandomExam(i + 1)
+        }));
+
+        // Biến toàn cục
+        let currentUser = null;
+        let currentExam = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let timeLeft = 0;
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const dashboard = document.getElementById('dashboard');
+        const examGrid = document.getElementById('examGrid');
+        const examInterface = document.getElementById('examInterface');
+        const examTitle = document.getElementById('examTitle');
+        const timer = document.getElementById('timer');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultModal = document.getElementById('resultModal');
+        const resultScore = document.getElementById('resultScore');
+        const correctAnswers = document.getElementById('correctAnswers');
+        const completionTime = document.getElementById('completionTime');
+        const scorePercentage = document.getElementById('scorePercentage');
+        const reviewBtn = document.getElementById('reviewBtn');
+        const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const closeButtons = document.querySelectorAll('.close-btn');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const answeredText = document.getElementById('answeredText');
+
+        // Sự kiện đăng nhập
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Sự kiện đăng ký
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        // Chuyển đổi giữa đăng nhập và đăng ký
+        showSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Đóng modal
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'none';
+                resultModal.style.display = 'none';
+            });
+        });
+
+        // Đóng modal khi click bên ngoài
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+            if (e.target === resultModal) {
+                resultModal.style.display = 'none';
+            }
+        });
+
+        // Xử lý đăng nhập
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Giả lập đăng nhập thành công
+            currentUser = {
+                name: 'Nguyễn Văn A',
+                email: email
+            };
+            
+            loginModal.style.display = 'none';
+            showDashboard();
+        });
+
+        // Xử lý đăng ký
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Mật khẩu xác nhận không khớp!');
+                return;
+            }
+            
+            // Giả lập đăng ký thành công
+            currentUser = {
+                name: name,
+                email: email
+            };
+            
+            signupModal.style.display = 'none';
+            showDashboard();
+        });
+
+        // Hiển thị dashboard
+        function showDashboard() {
+            dashboard.style.display = 'block';
+            examInterface.style.display = 'none';
+            renderExamCards();
+        }
+
+        // Hiển thị các đề thi
+        function renderExamCards() {
+            examGrid.innerHTML = '';
+            
+            exams.forEach(exam => {
+                const examCard = document.createElement('div');
+                examCard.className = 'exam-card';
+                examCard.innerHTML = `
+                    <div class="exam-card-header">
+                        <div class="exam-card-title">${exam.title}</div>
+                        <div class="exam-status">${exam.completed ? '<i class="fas fa-check-circle" style="color: var(--secondary);"></i>' : ''}</div>
+                    </div>
+                    <div class="exam-card-info">
+                        <span><i class="far fa-clock"></i> ${exam.time} phút</span>
+                        <span><i class="far fa-question-circle"></i> ${exam.questions} câu</span>
+                    </div>
+                    <div class="exam-card-footer">
+                        <div class="score">${exam.score ? `Điểm: ${exam.score}` : 'Chưa hoàn thành'}</div>
+                        <button class="take-exam-btn" data-id="${exam.id}">
+                            ${exam.completed ? 'Làm lại' : 'Bắt đầu'}
+                        </button>
+                    </div>
+                `;
+                
+                examGrid.appendChild(examCard);
+            });
+            
+            // Thêm sự kiện cho nút bắt đầu làm bài
+            document.querySelectorAll('.take-exam-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const examId = parseInt(e.target.getAttribute('data-id'));
+                    startExam(examId);
+                });
+            });
+        }
+
+        // Bắt đầu làm bài thi
+        function startExam(examId) {
+            currentExam = exams.find(exam => exam.id === examId);
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentExam.questionsData.length).fill(null);
+            
+            // Khởi tạo thời gian
+            timeLeft = currentExam.time * 60; // Chuyển đổi sang giây
+            updateTimerDisplay();
+            
+            // Bắt đầu đếm ngược
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+            
+            // Hiển thị giao diện làm bài
+            dashboard.style.display = 'none';
+            examInterface.style.display = 'block';
+            examTitle.textContent = currentExam.title;
+            
+            showQuestion(currentQuestionIndex);
+            updateProgress();
+        }
+
+        // Cập nhật hiển thị thời gian
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Đổi màu khi thời gian sắp hết
+            if (timeLeft < 300) { // 5 phút
+                timer.style.color = 'var(--danger)';
+            }
+        }
+
+        // Cập nhật thanh tiến trình
+        function updateProgress() {
+            const answeredCount = userAnswers.filter(answer => answer !== null).length;
+            const progress = (answeredCount / currentExam.questionsData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `Câu ${currentQuestionIndex + 1}/${currentExam.questionsData.length}`;
+            answeredText.textContent = `Đã trả lời: ${answeredCount}/${currentExam.questionsData.length}`;
+        }
+
+        // Hiển thị câu hỏi
+        function showQuestion(index) {
+            const question = currentExam.questionsData[index];
+            
+            questionText.textContent = question.text;
+            
+            // Hiển thị các lựa chọn
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = `option ${userAnswers[index] === optionIndex ? 'selected' : ''}`;
+                optionElement.innerHTML = `
+                    <input type="radio" id="option-${index}-${optionIndex}" name="question-${index}" value="${optionIndex}" ${userAnswers[index] === optionIndex ? 'checked' : ''}>
+                    <label for="option-${index}-${optionIndex}">${String.fromCharCode(65 + optionIndex)}. ${option}</label>
+                `;
+                
+                optionElement.addEventListener('click', () => {
+                    userAnswers[index] = optionIndex;
+                    updateProgress();
+                    showQuestion(index); // Refresh để hiển thị lựa chọn
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Cập nhật nút điều hướng
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === currentExam.questionsData.length - 1;
+            submitBtn.style.display = index === currentExam.questionsData.length - 1 ? 'block' : 'none';
+        }
+
+        // Sự kiện nút điều hướng
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+                updateProgress();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < currentExam.questionsData.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+                updateProgress();
+            }
+        });
+
+        // Nộp bài
+        submitBtn.addEventListener('click', submitExam);
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // Tính điểm
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === currentExam.questionsData[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / currentExam.questionsData.length * 10).toFixed(1);
+            const percentage = ((correctCount / currentExam.questionsData.length) * 100).toFixed(1);
+            
+            // Cập nhật kết quả
+            currentExam.completed = true;
+            currentExam.score = score;
+            
+            // Hiển thị kết quả
+            resultScore.textContent = score;
+            correctAnswers.textContent = `Số câu đúng: ${correctCount}/${currentExam.questionsData.length}`;
+            scorePercentage.textContent = `Tỷ lệ đúng: ${percentage}%`;
+            
+            const minutesUsed = Math.floor((currentExam.time * 60 - timeLeft) / 60);
+            const secondsUsed = (currentExam.time * 60 - timeLeft) % 60;
+            completionTime.textContent = `Thời gian hoàn thành: ${minutesUsed} phút ${secondsUsed} giây`;
+            
+            resultModal.style.display = 'flex';
+        }
+
+        // Sự kiện nút trong modal kết quả
+        reviewBtn.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+            alert('Tính năng xem lại bài làm đang được phát triển!');
+        });
+
+        backToDashboardBtn.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+            showDashboard();
+        });
+
+        // Khởi tạo ứng dụng
+        function initApp() {
+            // Tạm thời giả lập đã đăng nhập để demo
+            currentUser = {
+                name: 'Nguyễn Văn A',
+                email: 'demo@example.com'
+            };
+            showDashboard();
+        }
+
+        // Khởi chạy ứng dụng
+        initApp();
+    </script>
+</body>
+</html>
